@@ -1,0 +1,112 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+    font-family: 'Segoe UI', sans-serif; color: white;
+}
+
+/* --- ESTRELINHAS CINTILANTES --- */
+.star {
+    position: absolute; background: white; border-radius: 50%;
+    opacity: 0.5; animation: twinkle var(--duration) infinite;
+}
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* --- ORBS FLUTUANTES E FUJONAS --- */
+.wish-orb {
+    position: absolute; width: 65px; height: 65px;
+    background: radial-gradient(circle at 30% 30%, #fff, #ff00d4);
+    border-radius: 50%; cursor: pointer;
+    box-shadow: 0 0 30px #ff00d4, inset 0 0 15px white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; z-index: 10; border: none;
+    transition: left 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                top 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+    0%, 100% { margin-top: 0; }
+    50% { margin-top: -20px; }
+}
+
+/* --- BOLO REFINADO --- */
+.cake-wrapper {
+    display: flex; flex-direction: column; align-items: center;
+    position: relative;
+}
+
+.cake {
+    width: 180px; height: 110px;
+    background: #6d4c41; /* Massa de chocolate */
+    border-radius: 15px 15px 0 0;
+    position: relative; overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.cobertura {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 35px;
+    background: #4e342e; /* Chocolate escuro */
+    border-radius: 15px 15px 0 0;
+    z-index: 2;
+}
+
+/* Gotas escorrendo */
+.cobertura::after {
+    content: ''; position: absolute; bottom: -12px; left: 15px;
+    width: 18px; height: 25px;
+    background: #4e342e; border-radius: 0 0 50% 50%;
+    box-shadow: 45px -5px 0 #4e342e, 90px 8px 0 #4e342e, 135px -3px 0 #4e342e;
+}
+
+.recheio {
+    position: absolute; top: 60%; left: 0;
+    width: 100%; height: 15px;
+    background: #ff80ab; /* Rosa morango */
+    z-index: 1;
+}
+
+/* VELA */
+.candle {
+    width: 12px; height: 40px;
+    background: #ff4d6d; border-radius: 4px;
+    position: relative; margin-bottom: -2px; z-index: 3;
+}
+.wick {
+    width: 2px; height: 8px; background: #333;
+    position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+}
+.flame {
+    position: absolute; top: -35px; left: 50%;
+    transform: translateX(-50%); width: 16px; height: 26px;
+    background: radial-gradient(#fff, #ff9d00, transparent);
+    border-radius: 50% 50% 20% 20%;
+    animation: flicker 0.1s infinite; box-shadow: 0 0 15px #ff9d00;
+}
+@keyframes flicker { 0%, 100% { opacity: 1; transform: translateX(-50%) scale(1); } 50% { opacity: 0.8; transform: translateX(-50%) scale(0.9); } }
+
+/* --- INTERFACE E MODAL --- */
+#message-display {
+    position: fixed; top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(15px);
+    padding: 40px; border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.3);
+    text-align: center; transition: 0.5s; z-index: 100;
+}
+#message-display.active { transform: translate(-50%, -50%) scale(1); }
+
+#final-scene {
+    display: none; position: fixed; inset: 0;
+    flex-direction: column; justify-content: center; align-items: center;
+    background: rgba(0,0,0,0.9); z-index: 150;
+}
+
+button {
+    padding: 12px 25px; background: #ff00d4; border: none;
+    color: white; border-radius: 50px; cursor: pointer; font-weight: bold;
+}

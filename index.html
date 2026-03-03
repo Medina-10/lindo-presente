@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aniversário Interestelar - Kirei Edition</title>
+
+    <link rel="stylesheet" href="styles/style.css">
+
+    <script src="javascript/index.js" defer></script>
+</head>
+<body>
+
+    <div id="ui-layer" style="position: fixed; top: 40px; width: 100%; text-align: center; z-index: 20;">
+        <h1 style="text-shadow: 0 0 15px #ff00d4;">Galáxia de Parabéns</h1>
+        <p>Tente pegar os presentes!</p>
+    </div>
+
+    <div id="message-display">
+        <h2 id="wish-text"></h2>
+        <button onclick="closeMessage()">Oba!</button>
+    </div>
+
+    <div id="final-scene">
+        <h1 style="font-size: 2.5rem; text-shadow: 0 0 20px #ff00d4; text-align: center;">FELIZ ANIVERSÁRIO!!!</h1>
+        <div class="cake-wrapper">
+            <div class="candle"><div class="wick"></div><div class="flame"></div></div>
+            <div class="cake">
+                <div class="cobertura"></div>
+                <div class="recheio"></div>
+            </div>
+        </div>
+        <p style="margin-top: 20px;">私はあなたが好きです!</p>
+        <button onclick="location.reload()">De novo, de novo!</button>
+    </div>
+</body>
+</html>
